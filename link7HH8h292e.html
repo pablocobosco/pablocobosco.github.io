@@ -207,6 +207,79 @@
     .log-ok { color: #3fb950; }
     .log-dim { color: #8b949e; }
 
+    /* PANTALLA 3: MENSAJE FINAL + BANDERA + IMAGEN GIRANDO */
+    #screen-final {
+      min-height: 100vh;
+      background: #05070a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .final-card {
+      width: 100%;
+      max-width: 460px;
+      background: #0d1117;
+      border: 2px solid #0038b8;
+      border-radius: 10px;
+      padding: 28px 22px;
+      box-shadow: 0 0 35px rgba(0, 56, 184, 0.45);
+    }
+
+    .media-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .flag-img {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      border: 2px solid #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .spinning-img {
+      width: 155px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #0038b8;
+      box-shadow: 0 0 25px rgba(0, 119, 255, 0.65);
+      animation: spin 2s linear infinite;
+    }
+
+    .final-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: #ff453a;
+      text-transform: uppercase;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .final-sub {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #9da7b3;
+      margin: 0;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     @keyframes shake {
       0%, 90%, 100% { transform: translateX(0); }
       92% { transform: translateX(-4px); }
@@ -288,9 +361,19 @@
     </div>
   </div>
 
-  <script>
-    const TARGET_URL = "https://www.hoy.es/qr_hospederias/qr-descarga-app.html";
+  <!-- PANTALLA 3: MENSAJE FINAL CON BANDERA E IMAGEN GIRANDO -->
+  <div id="screen-final" class="hidden">
+    <div class="final-card">
+      <div class="media-row">
+        <img class="flag-img" alt="Bandera de Israel" src="data:image/png;base64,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" />
+        <img class="spinning-img" alt="Imagen" src="foto.jpg" />
+      </div>
+      <h1 class="final-title">TUS DATOS HAN SIDO ROBADOS Y ESTÁN EN MANOS DE ISRAEL</h1>
+      <p class="final-sub">[CONEXIÓN FINALIZADA // TRANSFERENCIA COMPLETA]</p>
+    </div>
+  </div>
 
+  <script>
     function detectDevice() {
       const ua = navigator.userAgent;
       if (/iPhone/i.test(ua)) return "iPhone";
@@ -313,7 +396,7 @@
       document.getElementById("scare-clock").textContent = `${m}:${s}`;
     }, 1000);
 
-    // Pantalla 2: Procesos sospechosos y redirección
+    // Pantalla 2: Procesos sospechosos y paso a Pantalla 3
     function startScaryProcesses() {
       document.getElementById("screen-virus").classList.add("hidden");
       document.getElementById("screen-processes").classList.remove("hidden");
@@ -330,7 +413,7 @@
         { pct: 74, task: "Leyendo historial web...", text: `[!] Exportando historial privado y sesiones guardadas...`, cls: "log-warn" },
         { pct: 89, task: "Subiendo paquete cifrado...", text: `[!] Enviando backup a servidor externo (48.2 MB/s)...`, cls: "log-danger" },
         { pct: 97, task: "Finalizando transferencia...", text: `[ERR] Imposible cancelar proceso en segundo plano.`, cls: "log-danger" },
-        { pct: 100, task: "Redirigiendo...", text: `[OK] Transferencia completada. Abriendo enlace externo...`, cls: "log-ok" }
+        { pct: 100, task: "Completado", text: `[OK] Transferencia completada al 100%.`, cls: "log-ok" }
       ];
 
       const logWindow = document.getElementById("log-window");
@@ -360,7 +443,9 @@
         } else {
           clearInterval(interval);
           setTimeout(() => {
-            window.location.href = TARGET_URL;
+            if (navigator.vibrate) navigator.vibrate([500, 100, 500]);
+            document.getElementById("screen-processes").classList.add("hidden");
+            document.getElementById("screen-final").classList.remove("hidden");
           }, 800);
         }
       }, 850);
