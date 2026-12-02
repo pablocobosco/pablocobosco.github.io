@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚠️ ALERTA DE SEGURIDAD DEL SISTEMA (4) VIRUS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background: #d8dee9; color: #222; }
+    .hidden { display: none !important; }
+
+    /* FASE 1 (ANTES 2): WEB PIRATA + SCAREWARE */
+    #phase-2 { background: #d8dee9; min-height: 100vh; padding-bottom: 40px; }
+
+    .sketchy-topbar {
+      background: #111; color: #ffeb3b; padding: 8px 12px; font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid red;
+    }
+
+    .scareware-card {
+      background: #ffffff; max-width: 440px; margin: 15px auto; padding: 20px;
+      border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border-top: 6px solid #e53935;
+      text-align: left;
+    }
+    .fake-brand { font-size: 26px; font-weight: bold; letter-spacing: -1px; margin-bottom: 8px; }
+    .fake-brand span:nth-child(1) { color: #4285F4; }
+    .fake-brand span:nth-child(2) { color: #EA4335; }
+    .fake-brand span:nth-child(3) { color: #FBBC05; }
+    .fake-brand span:nth-child(4) { color: #4285F4; }
+    .fake-brand span:nth-child(5) { color: #34A853; }
+    .fake-brand span:nth-child(6) { color: #EA4335; }
+
+    .scare-title { font-size: 21px; font-weight: bold; color: #111; margin: 6px 0 12px; line-height: 1.2; }
+    .scare-body { display: flex; gap: 10px; align-items: flex-start; }
+    .scare-red-text { color: #d32f2f; font-weight: bold; font-size: 13.5px; line-height: 1.35; margin: 0; }
+    .scare-timer {
+      text-align: center; color: #d32f2f; font-size: 19px; font-weight: bold;
+      margin: 14px 0; background: #fff3f3; padding: 6px; border: 1px dashed #d32f2f;
+    }
+    .scare-steps { font-size: 13.5px; color: #333; line-height: 1.45; margin: 10px 0 16px; }
+    .btn-repair {
+      display: block; width: 100%; background: #5c8df6; color: white; border: none;
+      padding: 14px; font-size: 17px; font-weight: bold; border-radius: 5px; cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); animation: shake 2.5s infinite;
+    }
+    .btn-repair:hover { background: #3b78e7; }
+
+    .pirate-zone {
+      max-width: 440px; margin: 15px auto; background: #fff; padding: 15px;
+      border: 2px solid #999; text-align: center;
+    }
+    .weird-ad {
+      border: 3px dashed #ff0000; background: #fffde7; padding: 10px; margin: 12px 0;
+      cursor: pointer; animation: blinkBorder 0.8s infinite alternate;
+    }
+    .weird-ad h4 { margin: 0 0 4px; color: #c62828; font-size: 15px; text-transform: uppercase; }
+    .weird-ad p { margin: 0; font-size: 12px; color: #222; }
+
+    .btn-sketchy-dl {
+      display: block; width: 100%; margin: 10px 0; padding: 12px;
+      background: linear-gradient(180deg, #76ff03, #33691e); color: #fff;
+      font-weight: bold; font-size: 16px; border: 2px solid #1b5e20; cursor: pointer;
+      text-shadow: 1px 1px 2px #000;
+    }
+    .fake-comments {
+      text-align: left; background: #f1f1f1; padding: 10px; margin-top: 15px;
+      font-size: 12px; border-top: 2px solid #ccc;
+    }
+    .comment-item { border-bottom: 1px solid #ddd; padding: 6px 0; }
+
+    .real-gate { margin-top: 20px; padding-top: 12px; border-top: 1px dashed #aaa; font-size: 12px; color: #555; }
+    #continue-btn {
+      margin-top: 6px; padding: 7px 14px; background: #888; color: #fff;
+      border: none; border-radius: 3px; font-size: 12px; cursor: not-allowed;
+    }
+    #continue-btn.ready { background: #222; cursor: pointer; text-decoration: underline; }
+
+    /* FASE 2 (ANTES 3): BLOQUEO DE REPRODUCTOR / ACTIVA TU CUENTA GRATIS */
+    #phase-3 {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      min-height: 100vh; background: #090a0d; padding: 16px;
+    }
+    .account-lock-box {
+      width: 100%; max-width: 420px; border: 2px solid #a0a6ad; border-radius: 8px;
+      overflow: hidden; box-shadow: 0 10px 35px rgba(0,0,0,0.85);
+      background: radial-gradient(circle at 60% 35%, #23272b 0%, #0d0e10 65%, #070809 100%);
+      color: #ffffff; text-align: center;
+    }
+    .lock-main { padding: 30px 22px 28px; position: relative; }
+    .lock-main h2 {
+      margin: 14px 0 12px; font-size: 24px; font-weight: 800; letter-spacing: -0.3px; color: #fff;
+    }
+    .lock-main p {
+      margin: 0 auto 24px; font-size: 16.5px; line-height: 1.4; color: #e2e6ea; max-width: 330px;
+    }
+    .btn-free-acc {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; max-width: 350px; padding: 15px 20px;
+      background: linear-gradient(180deg, #00b0ff 0%, #0091ea 100%);
+      color: #ffffff; font-size: 18px; font-weight: bold; border: none; border-radius: 50px;
+      cursor: pointer; box-shadow: 0 4px 15px rgba(0, 168, 255, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-free-acc:hover { filter: brightness(1.08); transform: scale(1.015); }
+    .lock-footer {
+      background: #1c262b; padding: 16px 20px; border-top: 1px solid #2c383e;
+    }
+    .lock-footer strong { display: block; font-size: 15px; color: #fff; margin-bottom: 5px; }
+    .lock-footer span { display: block; font-size: 13.5px; line-height: 1.35; color: #cfd8dc; }
+
+    /* FASE 3 (ANTES 4): REVELACIÓN */
+    #phase-4 {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      height: 100vh; background: #111; color: #fff; text-align: center; padding: 20px;
+    }
+    .prank-end {
+      background: #1e1e24; border: 2px solid #ff3b30; padding: 28px; border-radius: 10px; max-width: 420px;
+    }
+
+    @keyframes blinkBorder {
+      from { border-color: #ff0000; background: #fffde7; }
+      to { border-color: #ff9100; background: #ffebee; }
+    }
+    @keyframes shake {
+      0%, 90%, 100% { transform: translateX(0); }
+      92% { transform: translateX(-4px); }
+      94% { transform: translateX(4px); }
+      96% { transform: translateX(-4px); }
+      98% { transform: translateX(4px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ALERTA DE VIRUS + ANUNCIOS RAROS (INICIO DIRECTO) -->
+  <div id="phase-2">
+    <div class="sketchy-topbar">
+      <span>⚠️ ADVERTENCIA DEL NAVEGADOR</span>
+      <span>IP: 185.220.101.44 (EXPUESTA)</span>
+    </div>
+
+    <div class="scareware-card">
+      <div class="fake-brand">
+        <span>S</span><span>e</span><span>g</span><span>u</span><span>r</span><span>i</span><span>d</span><span>a</span><span>d</span>
+      </div>
+      <div class="scare-title">¡Su <span class="device-name">dispositivo</span> está fuertemente dañado por (4) virus!</div>
+      
+      <div class="scare-body">
+        <p class="scare-red-text">
+          Detectamos que su <span class="device-name">dispositivo</span> es 28.1% DAÑADO debido a (4) virus dañinos de los sitios para adultos recientes. Esto puede dañar la tarjeta SIM de su teléfono y corromperá sus contactos, fotos, datos, aplicaciones, etc.
+        </p>
+        <svg width="95" height="95" viewBox="0 0 100 100" style="flex-shrink:0;">
+          <rect x="28" y="38" width="44" height="36" rx="4" fill="none" stroke="#4285F4" stroke-width="2.5"/>
+          <path d="M32 34 C32 18, 68 18, 68 34 Z" fill="none" stroke="#4285F4" stroke-width="2.5"/>
+          <line x1="40" y1="20" x2="34" y2="10" stroke="#4285F4" stroke-width="2.5"/>
+          <line x1="60" y1="20" x2="66" y2="10" stroke="#4285F4" stroke-width="2.5"/>
+          <text x="39" y="29" fill="#EA4335" font-size="9" font-weight="bold">X  X</text>
+          <path d="M40 52 L45 48 L50 52 L55 48 L60 52" fill="none" stroke="#EA4335" stroke-width="2"/>
+          <line x1="20" y1="42" x2="20" y2="65" stroke="#4285F4" stroke-width="3"/>
+          <line x1="78" y1="68" x2="90" y2="82" stroke="#4285F4" stroke-width="3"/>
+          <circle cx="35" cy="84" r="4" fill="none" stroke="#4285F4" stroke-width="2"/>
+          <rect x="48" y="80" width="14" height="6" fill="none" stroke="#4285F4" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="scare-timer">
+        <span id="scare-clock">04:59</span> minutos restantes
+      </div>
+
+      <div class="scare-steps">
+        Si no quita el virus ahora, causará graves daños a su <span class="device-name">dispositivo</span>. Siga las instrucciones para reparar su teléfono.<br><br>
+        <strong>Paso 1:</strong> Toque el botón e instalar la actualización de seguridad (GRATIS)!<br>
+        <strong>Paso 2:</strong> Abre la aplicación y reparar su teléfono.
+      </div>
+
+      <button class="btn-repair" onclick="scareClick()">Reparación Ahora</button>
+    </div>
+
+    <div class="pirate-zone">
+      <div class="weird-ad" onclick="weirdAdClick('⚠️ ALERTA DE BATERÍA: Tu batería está al 3% de vida útil por culpa de 11 troyanos rusos.')">
+        <h4>🔋 ¡TU BATERÍA ESTÁ INFECTADA!</h4>
+        <p>Pulsa aquí para descargar más mAh y enfriar la CPU ahora mismo.</p>
+      </div>
+
+      <button class="btn-sketchy-dl" onclick="weirdAdClick('Descargando: Crack_Keygen_2026_NO_VIRUS.exe (14 KB)... ¡Es broma!')">
+        ⬇️ DESCARGAR ARCHIVO (MIRROR #1 - 480 MB)
+      </button>
+
+      <div class="weird-ad" style="border-color:#6200ea; background:#f3e5f5;" onclick="weirdAdClick('💌 Mensaje de Marta (a 400 metros): «Hola guapo, vi que entraste a esta web rara...»')">
+        <h4 style="color:#4a148c;">💬 (1) MENSAJE PRIVADO SIN LEER</h4>
+        <p><strong>Marta (a 0.4 km)</strong> quiere enviarte una foto. Haz clic para abrir.</p>
+      </div>
+
+      <div class="fake-comments">
+        <strong>Comentarios recientes (3):</strong>
+        <div class="comment-item"><strong>xX_DarkGamer_Xx:</strong> Gracias bro me funcionó 100% real no fake un saludo</div>
+        <div class="comment-item"><strong>MariCarmen67:</strong> Chicos no me abre el archivo alguien me ayuda??</div>
+        <div class="comment-item"><strong>Admin_Soporte:</strong> @MariCarmen67 tienes que darle al botón azul de Reparación Ahora</div>
+      </div>
+
+      <div class="real-gate">
+        <div id="timer-msg">Generando enlace secundario... Espera <strong><span id="countdown">8</span>s</strong></div>
+        <button id="continue-btn" disabled onclick="goToPhase3()">Saltar publicidad y continuar...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTEL "¡ACTIVA TU CUENTA GRATIS!" -->
+  <div id="phase-3" class="hidden">
+    <div class="account-lock-box">
+      <div class="lock-main">
+        <svg width="64" height="58" viewBox="0 0 64 58">
+          <path d="M28.5 3.5 C30.1 0.8 33.9 0.8 35.5 3.5 L61.2 48.5 C62.8 51.2 60.9 54.5 57.7 54.5 L6.3 54.5 C3.1 54.5 1.2 51.2 2.8 48.5 Z"
+                fill="#ffcc00" stroke="#111" stroke-width="2"/>
+          <path d="M29.5 7.5 C30.6 5.6 33.4 5.6 34.5 7.5 L57.5 47.8 C58.6 49.7 57.2 52 55 52 L9 52 C6.8 52 5.4 49.7 6.5 47.8 Z"
+                fill="none" stroke="#111" stroke-width="2.5"/>
+          <rect x="29.8" y="18" width="4.4" height="19" rx="2" fill="#111"/>
+          <circle cx="32" cy="43" r="2.7" fill="#111"/>
+        </svg>
+
+        <h2>¡Activa tu cuenta GRATIS!</h2>
+        <p>Debes registrar una cuenta gratis para continuar viendo</p>
+
+        <button class="btn-free-acc" id="free-acc-btn" onclick="goToPhase4()">
+          ▶ Continuar viendo GRATIS ➔
+        </button>
+      </div>
+
+      <div class="lock-footer">
+        <strong>Registro rápido!</strong>
+        <span>Se tarda menos de 1 minuto en registrarse y luego puede disfrutar de películas y series ilimitados.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVELACIÓN DE LA BROMA -->
+  <div id="phase-4" class="hidden">
+    <div class="prank-end">
+      <div style="font-size:52px;">💀😂</div>
+      <h1 style="margin:10px 0; color:#ff3b30;">¡CAYISTE DE LLENO!</h1>
+      <p style="color:#ddd; font-size:15px; line-height:1.5;">
+        Tranquilo, tu teléfono no tiene 4 virus, no se va a borrar tu tarjeta SIM ni tienes que registrarte en ningún sitio raro. Era una broma.
+      </p>
+      <button onclick="location.reload()" style="margin-top:15px; padding:10px 20px; background:#ff3b30; color:#fff; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">
+        Volver a caer en la trampa
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function detectDevice() {
+      const ua = navigator.userAgent;
+      if (/iPhone/i.test(ua)) return "iPhone";
+      if (/iPad/i.test(ua)) return "iPad";
+      if (/Android/i.test(ua)) return "Android";
+      if (/Windows/i.test(ua)) return "Windows PC";
+      if (/Mac/i.test(ua)) return "MacBook";
+      return "navegador";
+    }
+
+    const dev = detectDevice();
+    document.querySelectorAll(".device-name").forEach(el => el.textContent = dev);
+
+    // Iniciar contadores directamente al cargar
+    let scareSec = 299;
+    setInterval(() => {
+      if (scareSec > 0) scareSec--;
+      const m = String(Math.floor(scareSec / 60)).padStart(2, "0");
+      const s = String(scareSec % 60).padStart(2, "0");
+      document.getElementById("scare-clock").textContent = `${m}:${s}`;
+    }, 1000);
+
+    let waitSec = 8;
+    const countSpan = document.getElementById("countdown");
+    const contBtn = document.getElementById("continue-btn");
+    const timerMsg = document.getElementById("timer-msg");
+
+    const gateTimer = setInterval(() => {
+      waitSec--;
+      countSpan.textContent = waitSec;
+      if (waitSec <= 0) {
+        clearInterval(gateTimer);
+        timerMsg.textContent = "Enlace listo:";
+        contBtn.disabled = false;
+        contBtn.classList.add("ready");
+        contBtn.textContent = "Clic para continuar >>";
+      }
+    }, 1000);
+
+    function scareClick() {
+      if (navigator.vibrate) navigator.vibrate([500, 100, 500]);
+      alert("⚠️ ERROR CRÍTICO DEL SISTEMA (0x80070005)\n\nNo se pudo eliminar el malware. Iniciando copia de seguridad de tu historial de navegación y enviándolo a tus contactos de WhatsApp...\n\n(:)");
+    }
+
+    function weirdAdClick(msg) {
+      alert(msg);
+    }
+
+    function goToPhase3() {
+      document.getElementById("phase-2").classList.add("hidden");
+      document.getElementById("phase-3").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function goToPhase4() {
+      const btn = document.getElementById("free-acc-btn");
+      btn.disabled = true;
+      btn.textContent = "Conectando con pasarela...";
+      setTimeout(() => {
+        document.getElementById("phase-3").classList.add("hidden");
+        document.getElementById("phase-4").classList.remove("hidden");
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
