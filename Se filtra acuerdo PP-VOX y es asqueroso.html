@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚠️ Alerta de Seguridad del Sistema</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e9ecef;
+      color: #222;
+    }
+    .hidden { display: none !important; }
+
+    /* PANTALLA 1: SOLO EL AVISO DE VIRUS */
+    #screen-virus {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #dfe3e8;
+    }
+
+    .scareware-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 430px;
+      padding: 24px 20px;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      border-top: 6px solid #e53935;
+      text-align: left;
+    }
+
+    .fake-brand {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .fake-brand span:nth-child(1) { color: #4285F4; }
+    .fake-brand span:nth-child(2) { color: #EA4335; }
+    .fake-brand span:nth-child(3) { color: #FBBC05; }
+    .fake-brand span:nth-child(4) { color: #4285F4; }
+    .fake-brand span:nth-child(5) { color: #34A853; }
+    .fake-brand span:nth-child(6) { color: #EA4335; }
+    .fake-brand span:nth-child(7) { color: #4285F4; }
+    .fake-brand span:nth-child(8) { color: #34A853; }
+    .fake-brand span:nth-child(9) { color: #EA4335; }
+
+    .scare-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #111;
+      margin: 6px 0 14px;
+      line-height: 1.25;
+    }
+
+    .scare-body {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .scare-red-text {
+      color: #d32f2f;
+      font-weight: bold;
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .scare-timer {
+      text-align: center;
+      color: #d32f2f;
+      font-size: 19px;
+      font-weight: bold;
+      margin: 16px 0;
+      background: #fff3f3;
+      padding: 8px;
+      border: 1px dashed #d32f2f;
+      border-radius: 4px;
+    }
+
+    .scare-steps {
+      font-size: 13.5px;
+      color: #333;
+      line-height: 1.45;
+      margin: 12px 0 20px;
+    }
+
+    .btn-repair {
+      display: block;
+      width: 100%;
+      background: #5c8df6;
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(92, 141, 246, 0.45);
+      animation: shake 2.5s infinite;
+    }
+    .btn-repair:hover { background: #3b78e7; }
+
+    /* PANTALLA 2: PROCESOS SOSPECHOSOS */
+    #screen-processes {
+      min-height: 100vh;
+      background: #07090c;
+      color: #e6edf3;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .console-box {
+      width: 100%;
+      max-width: 480px;
+      background: #0d1117;
+      border: 2px solid #ff3b30;
+      border-radius: 6px;
+      padding: 18px;
+      box-shadow: 0 0 30px rgba(255, 59, 48, 0.35);
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #ff453a;
+      font-weight: bold;
+    }
+
+    .blink-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #ff3b30;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 0.6s infinite alternate;
+    }
+
+    .status-banner {
+      background: rgba(255, 59, 48, 0.15);
+      border: 1px solid #ff3b30;
+      color: #ff6b6b;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 18px;
+      background: #161b22;
+      border: 1px solid #ff3b30;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #b71c1c, #ff3b30);
+      transition: width 0.35s ease;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 14px;
+    }
+
+    .log-window {
+      background: #010409;
+      border: 1px solid #21262d;
+      padding: 12px;
+      height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .log-line { margin: 0 0 6px; }
+    .log-warn { color: #ffcc00; }
+    .log-danger { color: #ff453a; font-weight: bold; }
+    .log-ok { color: #3fb950; }
+    .log-dim { color: #8b949e; }
+
+    /* PANTALLA 3: MENSAJE FINAL + BANDERA + IMAGEN GIRANDO */
+    #screen-final {
+      min-height: 100vh;
+      background: #05070a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .final-card {
+      width: 100%;
+      max-width: 460px;
+      background: #0d1117;
+      border: 2px solid #0038b8;
+      border-radius: 10px;
+      padding: 28px 22px;
+      box-shadow: 0 0 35px rgba(0, 56, 184, 0.45);
+    }
+
+    .media-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .flag-img {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      border: 2px solid #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .spinning-img {
+      width: 155px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #0038b8;
+      box-shadow: 0 0 25px rgba(0, 119, 255, 0.65);
+      animation: spin 2s linear infinite;
+    }
+
+    .final-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: #ff453a;
+      text-transform: uppercase;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .final-sub {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #9da7b3;
+      margin: 0;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shake {
+      0%, 90%, 100% { transform: translateX(0); }
+      92% { transform: translateX(-4px); }
+      94% { transform: translateX(4px); }
+      96% { transform: translateX(-4px); }
+      98% { transform: translateX(4px); }
+    }
+
+    @keyframes blink {
+      from { opacity: 1; }
+      to { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1: SOLO AVISO DE VIRUS Y BOTÓN REPARACIÓN -->
+  <div id="screen-virus">
+    <div class="scareware-card">
+      <div class="fake-brand">
+        <span>S</span><span>e</span><span>g</span><span>u</span><span>r</span><span>i</span><span>d</span><span>a</span><span>d</span>
+      </div>
+
+      <div class="scare-title">¡Su <span class="device-name">dispositivo</span> está fuertemente dañado por (4) virus!</div>
+
+      <div class="scare-body">
+        <p class="scare-red-text">
+          Detectamos que su <span class="device-name">dispositivo</span> es 28.1% DAÑADO debido a (4) virus dañinos de los sitios para adultos recientes. Esto puede dañar la tarjeta SIM de su teléfono y corromperá sus contactos, fotos, datos, aplicaciones, etc.
+        </p>
+        <svg width="95" height="95" viewBox="0 0 100 100" style="flex-shrink:0;">
+          <rect x="28" y="38" width="44" height="36" rx="4" fill="none" stroke="#4285F4" stroke-width="2.5"/>
+          <path d="M32 34 C32 18, 68 18, 68 34 Z" fill="none" stroke="#4285F4" stroke-width="2.5"/>
+          <line x1="40" y1="20" x2="34" y2="10" stroke="#4285F4" stroke-width="2.5"/>
+          <line x1="60" y1="20" x2="66" y2="10" stroke="#4285F4" stroke-width="2.5"/>
+          <text x="39" y="29" fill="#EA4335" font-size="9" font-weight="bold">X  X</text>
+          <path d="M40 52 L45 48 L50 52 L55 48 L60 52" fill="none" stroke="#EA4335" stroke-width="2"/>
+          <line x1="20" y1="42" x2="20" y2="65" stroke="#4285F4" stroke-width="3"/>
+          <line x1="78" y1="68" x2="90" y2="82" stroke="#4285F4" stroke-width="3"/>
+          <circle cx="35" cy="84" r="4" fill="none" stroke="#4285F4" stroke-width="2"/>
+          <rect x="48" y="80" width="14" height="6" fill="none" stroke="#4285F4" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="scare-timer">
+        <span id="scare-clock">04:59</span> minutos restantes
+      </div>
+
+      <div class="scare-steps">
+        Si no quita el virus ahora, causará graves daños a su <span class="device-name">dispositivo</span>. Siga las instrucciones para reparar su teléfono.<br><br>
+        <strong>Paso 1:</strong> Toque el botón e instalar la actualización de seguridad (GRATIS)!<br>
+        <strong>Paso 2:</strong> Abre la aplicación y reparar su teléfono.
+      </div>
+
+      <button class="btn-repair" onclick="startScaryProcesses()">Reparación Ahora</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: PROCESOS SOSPECHOSOS -->
+  <div id="screen-processes" class="hidden">
+    <div class="console-box">
+      <div class="console-header">
+        <span><span class="blink-dot"></span>ROOT_ACCESS // PID 9942</span>
+        <span>NO CIERRE ESTA VENTANA</span>
+      </div>
+
+      <div class="status-banner" id="status-banner">
+        ⚠️ ACCESO REMOTO CONCEDIDO — EJECUTANDO SCRIPTS
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="proc-bar"></div>
+      </div>
+      <div class="progress-info">
+        <span id="proc-task">Iniciando volcado...</span>
+        <span id="proc-pct">0%</span>
+      </div>
+
+      <div class="log-window" id="log-window"></div>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: MENSAJE FINAL CON BANDERA E IMAGEN GIRANDO -->
+  <div id="screen-final" class="hidden">
+    <div class="final-card">
+      <div class="media-row">
+        <img class="flag-img" alt="Bandera de Israel" src="data:image/png;base64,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" />
+        <img class="spinning-img" alt="Imagen" src="foto.jpg" />
+      </div>
+      <h1 class="final-title">TUS DATOS HAN SIDO ROBADOS Y ESTÁN EN MANOS DE ISRAEL</h1>
+      <p class="final-sub">[CONEXIÓN FINALIZADA // TRANSFERENCIA COMPLETA]</p>
+    </div>
+  </div>
+
+  <script>
+    function detectDevice() {
+      const ua = navigator.userAgent;
+      if (/iPhone/i.test(ua)) return "iPhone";
+      if (/iPad/i.test(ua)) return "iPad";
+      if (/Android/i.test(ua)) return "Android";
+      if (/Windows/i.test(ua)) return "Windows PC";
+      if (/Mac/i.test(ua)) return "MacBook";
+      return "navegador";
+    }
+
+    const dev = detectDevice();
+    document.querySelectorAll(".device-name").forEach(el => el.textContent = dev);
+
+    // Cuenta atrás de la pantalla 1
+    let scareSec = 299;
+    setInterval(() => {
+      if (scareSec > 0) scareSec--;
+      const m = String(Math.floor(scareSec / 60)).padStart(2, "0");
+      const s = String(scareSec % 60).padStart(2, "0");
+      document.getElementById("scare-clock").textContent = `${m}:${s}`;
+    }, 1000);
+
+    // Pantalla 2: Procesos sospechosos y paso a Pantalla 3
+    function startScaryProcesses() {
+      document.getElementById("screen-virus").classList.add("hidden");
+      document.getElementById("screen-processes").classList.remove("hidden");
+
+      if (navigator.vibrate) {
+        navigator.vibrate([400, 120, 400, 120, 700]);
+      }
+
+      const steps = [
+        { pct: 12, task: "Conectando host remoto...", text: `[SYS] Conectando con nodo externo 185.220.101.44:443...`, cls: "log-dim" },
+        { pct: 26, task: "Leyendo almacenamiento...", text: `[!] Permisos de sistema obtenidos en ${dev}.`, cls: "log-warn" },
+        { pct: 41, task: "Extrayendo contactos...", text: `[!] Volcando agenda de contactos (318 registros encontrados)...`, cls: "log-danger" },
+        { pct: 58, task: "Accediendo a /DCIM/Camera...", text: `[!] Comprimiendo galería privada (1.420 fotos y vídeos)...`, cls: "log-danger" },
+        { pct: 74, task: "Leyendo historial web...", text: `[!] Exportando historial privado y sesiones guardadas...`, cls: "log-warn" },
+        { pct: 89, task: "Subiendo paquete cifrado...", text: `[!] Enviando backup a servidor externo (48.2 MB/s)...`, cls: "log-danger" },
+        { pct: 97, task: "Finalizando transferencia...", text: `[ERR] Imposible cancelar proceso en segundo plano.`, cls: "log-danger" },
+        { pct: 100, task: "Completado", text: `[OK] Transferencia completada al 100%.`, cls: "log-ok" }
+      ];
+
+      const logWindow = document.getElementById("log-window");
+      const bar = document.getElementById("proc-bar");
+      const pctLabel = document.getElementById("proc-pct");
+      const taskLabel = document.getElementById("proc-task");
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < steps.length) {
+          const step = steps[i];
+          bar.style.width = step.pct + "%";
+          pctLabel.textContent = step.pct + "%";
+          taskLabel.textContent = step.task;
+
+          const p = document.createElement("p");
+          p.className = `log-line ${step.cls}`;
+          p.textContent = step.text;
+          logWindow.appendChild(p);
+          logWindow.scrollTop = logWindow.scrollHeight;
+
+          if (navigator.vibrate && i % 2 === 1) {
+            navigator.vibrate(250);
+          }
+
+          i++;
+        } else {
+          clearInterval(interval);
+          setTimeout(() => {
+            if (navigator.vibrate) navigator.vibrate([500, 100, 500]);
+            document.getElementById("screen-processes").classList.add("hidden");
+            document.getElementById("screen-final").classList.remove("hidden");
+          }, 800);
+        }
+      }, 850);
+    }
+  </script>
+</body>
+</html>
